@@ -44,7 +44,7 @@ Click a finding to open its panel:
 - **Evidence**: what the scanner captured, with **Copy evidence**.
 - **Affected**: the same issue on other systems.
 - **Remediation**: how to fix it.
-- **Refs**: CVE links to NVD and other references.
+- **Refs**: CVE links to NVD and other references. A reference marked **attack** is a MITRE ATT&CK technique: for a CVE on CISA KEV, the techniques MITRE's Center for Threat-Informed Defense maps it to (how it is exploited, and its impact).
 - **Notes**: your own notes on the finding.
 
 ## Triage

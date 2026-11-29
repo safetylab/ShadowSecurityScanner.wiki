@@ -21,8 +21,8 @@ The default format is PDF. You can change it in **Settings → Preferences → D
 - **Title**: *Security Report* by default, or "*\<scan name\>* — Report" when you choose a scan.
 - **Sections** (PDF, HTML, Markdown and XML):
   - **Executive summary**: an overview with severity cards.
-  - **Findings by host**: a per-host breakdown.
-  - **Detailed findings**: the full findings table.
+  - **Findings by host**: a per-host breakdown. Hosts checked with an SSH login (see [Scanning](Scanning#credentials)) also get a **Patch status**: the missing security updates by severity, how many are on CISA KEV, and the command that installs them.
+  - **Detailed findings**: the full findings table. In PDF and HTML it is followed by **Finding details** for every finding above informational: its description, remediation, evidence, MITRE ATT&CK techniques and references. In Markdown each finding carries the same.
 
 Reports list every finding in scope together with its triage status: open, confirmed, false positive, risk accepted or fixed. A version-based finding that a probe has already confirmed under a separate finding is left out, so nothing is counted twice.
 

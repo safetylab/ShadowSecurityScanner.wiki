@@ -31,6 +31,7 @@ The **TARGET GROUPS** tree on the left lists **All**, your own groups and your n
 
 - Create a group with the **+** button.
 - Select hosts, then use **Move to group**.
+- A host is in one group at a time. Adding or importing an address that is already a target outside any group moves it into the group you choose (counted as *moved into the group*). An address another group holds is not added again: it is reported as **Already in the list**, and **Move to group** moves it.
 - Deleting a group keeps its hosts.
 
 ## Importing from CSV

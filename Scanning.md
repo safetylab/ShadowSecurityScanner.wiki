@@ -45,7 +45,7 @@ These are the check modules the scan runs. Use the search box, or **Select all**
 Everything here is optional. Without credentials, the scan is unauthenticated.
 
 - **Application logins**: username and password, optionally limited to a scope (a URL prefix, a host or a realm).
-- **SSH logins**: used by **Patch Audit** and the SSH checks. Authentication is by password or keyboard-interactive; key files are not supported. The server's host key must sign the exchange before the password is sent, and the scanner runs a single read-only command to read the release, the running kernel and the installed packages. It then compares them with the distribution's advisories (Debian, Ubuntu, Red Hat and its rebuilds) or, for Windows over OpenSSH, with Microsoft's updates.
+- **SSH logins**: used by **Patch Audit** and the SSH checks. Authentication is by password or keyboard-interactive; key files are not supported. The server's host key must sign the exchange before the password is sent, and the scanner runs a single read-only command to read the release, the running kernel and the installed packages. It then compares them with the distribution's advisories (Debian, Ubuntu, Red Hat and its rebuilds) or, for Windows over OpenSSH, with Microsoft's updates. On Debian it also reports fixes that came in a point release rather than an advisory (**Missing stable update** *package version*), and installed packages whose security support has ended in that release (**No security support for** *package*).
 - **Database logins**.
 - **SNMP communities**.
 
