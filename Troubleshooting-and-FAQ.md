@@ -65,6 +65,9 @@ No. The macOS build is for Apple Silicon only.
 **Can I run it headless on a server?**
 Not with the current releases, which are desktop apps.
 
+**How do I make a target group? A schedule needs one.**
+Use **New group** next to **TARGET GROUPS** on the Targets page, or **New group…** next to the group field in **Add Targets**, **Import CSV** and **Move to group** (see [Targets](Targets#groups)). Versions before 1.8.0 could not make one. A schedule does not need a group: you can pick hosts one by one.
+
 **Can I add my own checks?**
 Yes. See [Custom checks](Custom-Checks).
 

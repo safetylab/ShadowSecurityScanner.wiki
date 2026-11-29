@@ -65,8 +65,8 @@ To start from scratch completely, quit the app and delete the data folder.
 
 | Keys | Action |
 |---|---|
-| `Ctrl+K` / `⌘K` or `/` | Command palette: search findings, targets and audits; start a scan; jump anywhere |
+| `⌘K` on a Mac, `Ctrl+K` elsewhere, or `/` | Command palette: search findings, targets and audits; start a scan; jump anywhere |
 | `?` | Show all shortcuts |
-| `g` then `d`, `t`, `v`, `s`, `r`, `p` or `,` | Go to Dashboard, Targets, Vulnerabilities, Scans, Reports, Plugins or Settings |
+| `g` then `d`, `t`, `v`, `s`, `c`, `h`, `a`, `r`, `p` or `,` | Go to Dashboard, Targets, Vulnerabilities, Scans, Schedules, History, Audit Catalog, Reports, Plugins or Settings |
 | `↑` / `↓`, `Enter` | Move through a table and open a row |
 | `Esc` | Close a panel or dialog |

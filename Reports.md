@@ -17,7 +17,7 @@ The default format is PDF. You can change it in **Settings → Preferences → D
 
 ## Options
 
-- **Scope**: **All findings**, or the findings of one scan. A preview shows how many findings are in scope, by severity.
+- **Scope**: **All findings**, or the findings of one scan. A preview shows how many findings are in scope, by severity. **Report** on a finished scan's page opens Reports with that scan chosen.
 - **Title**: *Security Report* by default, or "*\<scan name\>* — Report" when you choose a scan.
 - **Sections** (PDF, HTML, Markdown and XML):
   - **Executive summary**: an overview with severity cards.

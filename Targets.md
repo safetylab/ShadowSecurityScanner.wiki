@@ -17,7 +17,8 @@ Click **Add Targets** and enter one or more entries, one per line or separated b
 - One entry can cover at most 65,536 addresses.
 - An IPv4 network wider than /31 leaves out its network and broadcast addresses.
 - **URLs and `host:port` are not accepted.** Enter the host name or the address; the scan finds the web servers on it, including those on non-standard ports.
-- For a single host you can also fill in **Hostname**, **OS** and **Open ports**, and choose a **Group**.
+- For a single host you can also fill in **Hostname**, **OS** and **Open ports**.
+- **Group** puts the hosts you add into a group. **New group…** next to it creates one without leaving the dialog; what you typed stays.
 
 ## Networks
 
@@ -29,14 +30,18 @@ Deleting a network also deletes its findings.
 
 The **TARGET GROUPS** tree on the left lists **All**, your own groups and your networks.
 
-- Create a group with the **+** button.
+- Create a group with **New group** next to **TARGET GROUPS**, or with **New group…** in **Add Targets**, **Import CSV** and **Move to group**.
 - Select hosts, then use **Move to group**.
+- A group's view has **Edit group** (its name and description) and **Delete group**. A network is named by its addresses and keeps that name.
+- **All** and search results show each host's **Group**.
 - A host is in one group at a time. Adding or importing an address that is already a target outside any group moves it into the group you choose (counted as *moved into the group*). An address another group holds is not added again: it is reported as **Already in the list**, and **Move to group** moves it.
-- Deleting a group keeps its hosts.
+- Deleting a group keeps its hosts, outside any group; the groups and networks under it move to the top level.
 
 ## Importing from CSV
 
 **Import CSV** reads a file with the columns `ip,hostname,os`. The header row is optional, and you can assign everything to a group. Each row may be a host, a network or a range, and a file can hold up to 100,000 rows.
+
+If the file has a header row with a `group` column, each host goes into the group its row names when a group of that name exists; the other rows go into the group chosen in the dialog.
 
 ```csv
 ip,hostname,os

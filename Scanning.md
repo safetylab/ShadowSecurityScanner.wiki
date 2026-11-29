@@ -23,7 +23,7 @@ A template sets the plugins, the ports and the pace. Picking one fills in the ne
 | **Patch Audit** | Missing security updates read over SSH (see [Credentials](#credentials)). Needs an SSH login; runs no web or other service checks. |
 | **Stealth Recon** | Quiet reconnaissance: port discovery and passive-leaning identification (mDNS, SSDP, TLS) at low concurrency, with no active web probing. |
 
-You can add your own templates under **Scans → Templates → New Template** (a name, a description and a set of plugins). Settings → **Scan Engine** shows each template's limits: tasks per host, task timeout and ports.
+You can add your own templates under **Scans → Templates → New Template** (a name, a description, its plugins and its scan settings), or save a finished scan's set-up with **Save as template**. Settings → **Scan Engine** shows each template's limits: tasks per host, task timeout and ports.
 
 ## Plugins
 
@@ -53,7 +53,7 @@ Secrets are stored encrypted with the scan, shown redacted afterwards, and scrub
 
 ## Review and start
 
-The last step summarises the scan, including its mode: **Passive** (observe only) or **Active** (probes and login attempts). Click **Start Scan**.
+The last step summarises the scan, including its mode: **Passive** (observe only) or **Active** (probes and login attempts), and about how many tasks it runs (**Tasks (hosts × plugins)**). A very large scan gets a warning that it can run for hours. Click **Start Scan**.
 
 ## Watching a scan
 
@@ -64,8 +64,12 @@ The last step summarises the scan, including its mode: **Passive** (observe only
 - **Ports & Services**: each open port with its banner, what was identified, and the findings on it.
 - **Attack surface**: hosts ranked by a 0–100 risk score, with KEV and exploit markers and the peak EPSS.
 - **Tasks**: every plugin-and-host task with its status; hover over a failed one to see the error.
-- **Changes**, after the scan has finished: what is **New**, **Regressed** or **Resolved** compared with before (see [Understanding findings](Understanding-Findings#what-changed)).
+- **Changes**, after the scan has finished: what is **New**, **Regressed** or **Resolved** compared with before (see [Understanding findings](Understanding-Findings#what-changed)). A cancelled or failed scan shows no **Resolved**: a finding it never reached would look fixed.
 - **Live logs**: the last 1,000 lines, kept for finished scans too.
+
+A finished scan's page also has **Scan again** (the wizard with its targets, template, plugins and settings; plugins switched off since are left out), **Save as template** and **Report**, which opens [Reports](Reports) for that scan.
+
+The **History** page in the sidebar groups past scans by year, month and day. Find one by name, or filter by **Status**.
 
 If you close the app during a scan, the scan is paused and can be resumed on the next start.
 
@@ -75,11 +79,11 @@ If you close the app during a scan, the scan is paused and can be resumed on the
 
 - **Frequency**: Once, Hourly, Daily, Weekly or Monthly, with the hour, minute, weekday or day of month.
 - **Scan profile (template)**, or all enabled plugins.
-- The hosts, groups and networks to scan.
+- The hosts, groups and networks to scan. A group is not required: you can pick hosts one by one.
 - **Notify webhook (optional)**: a JSON summary is POSTed when a run completes. Slack and Discord webhook URLs receive a message in their own format.
 - **Auto-generate report (optional)**: saved to the report history.
 
-Schedules run only while the app is running. A run that is still going when the next one is due is skipped. **Run now** starts one at once.
+Schedules run only while the app is running. A run that is still going when the next one is due is skipped. **Run now** starts one at once. A schedule switched off shows **Paused** where its next run would be.
 
 ## Pace and limits
 

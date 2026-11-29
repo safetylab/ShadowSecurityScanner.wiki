@@ -21,7 +21,7 @@ Download only from the Releases page of this repository.
 | | Requirement |
 |---|---|
 | Windows | Windows 10 or 11 with the Microsoft Edge **WebView2 Runtime**. Windows 11 and up-to-date Windows 10 already have it; otherwise install it from Microsoft. |
-| macOS | macOS 13 Ventura or later on Apple Silicon (M1 or newer). There is no Intel build. |
+| macOS | macOS 13.3 Ventura or later on Apple Silicon (M1 or newer). There is no Intel build. |
 | Linux | GTK 4, WebKitGTK 6.0 and libsoup 3. Builds are made on Ubuntu 24.04, so use a distribution at least that recent. |
 
 ## Windows
