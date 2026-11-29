@@ -1,0 +1,57 @@
+# Targets
+
+A scan runs against targets you have already added. The **Targets** page is your inventory: hosts, the networks they belong to, and groups you make yourself.
+
+## Adding targets
+
+Click **Add Targets** and enter one or more entries, one per line or separated by commas:
+
+| Entry | Example |
+|---|---|
+| IPv4 or IPv6 address | `10.0.0.12`, `2001:db8::10` |
+| Host name | `www.example.com` |
+| Network (CIDR) | `192.168.0.0/24` |
+| Range | `10.0.1.1-10.0.1.50`, or the short form `10.0.1.1-50` |
+
+- As you type, the dialog previews each entry as a host, as a network with its number of addresses, or as an error.
+- One entry can cover at most 65,536 addresses.
+- An IPv4 network wider than /31 leaves out its network and broadcast addresses.
+- **URLs and `host:port` are not accepted.** Enter the host name or the address; the scan finds the web servers on it, including those on non-standard ports.
+- For a single host you can also fill in **Hostname**, **OS** and **Open ports**, and choose a **Group**.
+
+## Networks
+
+Each network you add becomes **its own group**. Scan it as a whole, and the hosts that answer turn up inside it. A network's view filters its addresses by **Live**, **No response**, **Not scanned** or **All addresses**.
+
+Deleting a network also deletes its findings.
+
+## Groups
+
+The **TARGET GROUPS** tree on the left lists **All**, your own groups and your networks.
+
+- Create a group with the **+** button.
+- Select hosts, then use **Move to group**.
+- Deleting a group keeps its hosts.
+
+## Importing from CSV
+
+**Import CSV** reads a file with the columns `ip,hostname,os`. The header row is optional, and you can assign everything to a group. Each row may be a host, a network or a range, and a file can hold up to 100,000 rows.
+
+```csv
+ip,hostname,os
+10.0.0.5,web01,Linux
+10.0.1.0/24,,
+192.168.5.10-40,,
+```
+
+## Scanning from here
+
+Select hosts and click **Scan (N)**, or use **Scan group** or **Scan network** in a group's or network's view. Each opens the [New Scan](Scanning) wizard with those targets ticked.
+
+## Host names during a scan
+
+A host name is resolved once when the scan starts, and that address is used for the whole scan. The name is still sent in TLS (SNI) and in the HTTP `Host` header, so name-based virtual hosts are tested as themselves.
+
+## Saved views
+
+The **Views** menu saves the page's current filters under a name and applies them again later. The same menu is on **Vulnerabilities** and **Audit Catalog**.

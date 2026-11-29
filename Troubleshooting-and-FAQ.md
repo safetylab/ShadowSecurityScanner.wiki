@@ -1,0 +1,75 @@
+# Troubleshooting and FAQ
+
+## Troubleshooting
+
+### Windows says "Windows protected your PC"
+The executable is not code-signed. Click **More info**, then **Run anyway**. Download only from the official [Releases](https://github.com/safetylab/ShadowSecurityScanner/releases/latest) page.
+
+### The window is blank on Windows
+Install the Microsoft Edge **WebView2 Runtime** and start the app again.
+
+### Linux: "error while loading shared libraries"
+Install GTK 4, WebKitGTK 6.0 and libsoup 3. On Ubuntu 24.04 or newer:
+
+```bash
+sudo apt install libgtk-4-1 libwebkitgtk-6.0-4 libsoup-3.0-0
+```
+
+### "Another copy of ShadowSecurityScanner is already running"
+Only one copy can use the data folder at a time. Close the other window, or end the leftover process, and start the app again.
+
+### The app does not start
+The startup error dialog names the database and the log file. Look at the end of `desktop.log` in the [data folder](Data-and-Settings#where-your-data-lives). `desktop.log.1` is the log of the previous launch.
+
+### A host shows no open ports or no findings
+- **Ping hosts first** skips hosts that answer on none of the common ports it tries. For a host that exposes a single unusual port, turn the option off in the scan's **Settings** step.
+- A host firewall or network ACL may drop the scanner's connections.
+- **macOS:** check that the app may use the local network (**System Settings → Privacy & Security → Local Network**).
+- The scan's **Tasks** tab shows which checks ran on the host and why any of them failed.
+
+### I can't add a URL as a target
+Targets are hosts, addresses, networks and ranges. Enter the host name, for example `app.example.com` and not `https://app.example.com:8443/login`. Service identification finds web servers on any port, provided the port is in the scan's range or in the default set.
+
+### A finding looks wrong because the server is patched
+Version-based findings (**Low confidence**, titled *Potentially vulnerable: …*) come from version banners, which distributions keep when they backport fixes. Verify the finding, then mark it **False positive**, or run **Patch Audit** with an SSH login for an answer based on installed packages. See [Understanding findings](Understanding-Findings#verified-or-inferred).
+
+### "Resolved" findings are not actually fixed
+**Resolved** in a scan's **Changes** tab means the scan did not see the finding again, for example because the service was down or outside the port range. Confirm before marking it **Fixed**.
+
+### "Import a pack file" says a signed pack is required
+Packs from the feed are signature-checked, and a file uploaded by hand carries no signature. Copy the `.json.gz` into the data folder's `catalog` folder and restart the app instead (see [Updates](Updates#offline-and-air-gapped-use)).
+
+### My check pack doesn't show up
+Restart the app after adding it. Then check `desktop.log` for the reason any check was refused, and make sure the file is directly inside the `probes` folder or inside your registered folder. See [Custom checks](Custom-Checks#installing-a-pack).
+
+## FAQ
+
+**Is it free?**
+Yes. The desktop app is free to use, and its core exploit-prioritisation components are open source under the MIT licence in [this repository](https://github.com/safetylab/ShadowSecurityScanner).
+
+**Does it send my data anywhere?**
+No. There is no cloud and no telemetry. Besides your scan targets and the DNS lookups for them, the app contacts only the update feed and GitHub's release API, and you can turn off both. It also contacts anything you configure yourself, such as a schedule's webhook or a check source.
+
+**Can other machines reach it?**
+No. The interface listens only on `127.0.0.1`, on a random port.
+
+**Does it need administrator or root rights?**
+No. It scans with ordinary TCP connections, and host discovery does not use ICMP.
+
+**Is it safe to run against production?**
+Detection is read-only and non-destructive, and denial-of-service tests are excluded. **Passive scan** goes further and skips injection, traversal and login attempts. Templates such as **Stealth Recon** keep the pace low. Still, scan only with the owner's permission and preferably in an agreed window.
+
+**Is there an Intel Mac build?**
+No. The macOS build is for Apple Silicon only.
+
+**Can I run it headless on a server?**
+Not with the current releases, which are desktop apps.
+
+**Can I add my own checks?**
+Yes. See [Custom checks](Custom-Checks).
+
+**How does it compare with Nessus or OpenVAS?**
+See the [comparison](https://shadowsecurityscanner.com/compare/).
+
+**Where do I report a bug or ask a question?**
+Bugs go to [Issues](https://github.com/safetylab/ShadowSecurityScanner/issues), questions and ideas to [Discussions](https://github.com/safetylab/ShadowSecurityScanner/discussions).
