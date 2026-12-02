@@ -44,10 +44,14 @@ These are the check modules the scan runs. Use the search box, or **Select all**
 
 The probe needs no admin rights and does not use ICMP. It tries each host with:
 
-- TCP connections to a set of common ports, to up to 32 more ports the scan's plugins look at, and to every port of the **Port range** when the range spans 32 ports or fewer;
+- TCP connections to a set of common ports, Windows' RPC and WinRM among them, to up to 32 more ports the scan's plugins look at (a domain controller's, printers' and file servers' first), and to every port of the **Port range** when the range spans 32 ports or fewer;
 - a read-only request to each UDP service the scan checks: DNS, NTP and SNMP (with `public` and the scan's own communities).
 
-A connection that is accepted or refused, or any UDP reply, counts as an answer. A host that answers is scanned at once, while the others are still being asked. A host that answers nothing is skipped: it gets no tasks, the scan's **Live logs** say `ping: 10.0.0.7 did not respond, skipped`, and the host is marked **offline** on the Targets page. When every host has been asked, the log sums up, for example `ping pre-flight: 12/254 hosts responded`.
+A connection that is accepted or refused, or any UDP reply, counts as an answer. A host that answers is scanned at once, while the others are still being asked.
+
+A host on your local network that answers none of them is scanned all the same if it answered your computer's ARP request, which a firewall does not stop. The log then says `ping: 10.0.0.7 answered no probe but is on this network (it answered ARP: a firewall drops the probes), scanned`. A host behind a router cannot be seen that way.
+
+A host that answers nothing is skipped: it gets no tasks, the scan's **Live logs** say `ping: 10.0.0.7 did not respond, skipped`, and the host is marked **offline** on the Targets page. When every host has been asked, the log sums up, for example `ping pre-flight: 12/254 hosts responded`, or `ping pre-flight: 12/254 hosts responded, 2 of them only to ARP`.
 
 On macOS, Local Network privacy can keep the app off your LAN (see [Installation](Installation#macos)). When the Mac itself refuses most of the hosts on private addresses, the scan's log says so and names where to allow the app: **System Settings → Privacy & Security → Local Network**. Allow it there, then scan again.
 
