@@ -50,7 +50,7 @@ On other distributions, install the GTK 4, WebKitGTK 6.0 and libsoup 3 runtime p
 
 ## How it runs
 
-The app starts its scanning engine inside itself and shows the interface in its own window. The interface and its API listen only on `127.0.0.1`, on a random port, so nothing is reachable from other machines on your network. One copy runs per user at a time.
+The app starts its scanning engine inside itself and shows the interface in its own window. The interface and its API listen only on `127.0.0.1`, on a random port, so nothing is reachable from other machines on your network. On your own machine, only the app's window can use the API: the app lets it in with a one-time link at each start, and refuses everything else. The same address opened in a browser, or reached by another program or user account, gets none of your data. One copy runs per user at a time.
 
 ## Upgrading
 

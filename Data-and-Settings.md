@@ -47,7 +47,7 @@ Under **Settings → Data**:
 - **Keep logs of finished scans**: default 90 days.
 - **Keep saved reports**: default Forever.
 
-Each can be set anywhere from 30 days to Forever. Older data is removed daily. **Compact database** gives the freed space back to the disk, once running scans have finished.
+Each can be set anywhere from 30 days to Forever. Older data is removed daily. **Compact database** gives the space that data took back to the disk. It cannot run while a scan is running (a paused one does not count): until the scan has finished, the button is off, with *A scan is running: compact the database once it has finished.* beside it.
 
 ## Clearing data
 

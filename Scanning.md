@@ -34,11 +34,22 @@ These are the check modules the scan runs. Use the search box, or **Select all**
 | Option | Meaning |
 |---|---|
 | **Port range** | The first and last port to sweep (1–65535). Leave it empty to use each plugin's default ports plus a standard set of well-known ports. |
-| **Ping hosts first** | Skip hosts that do not answer. The probe is a set of TCP connections to common ports, not ICMP, so it needs no admin rights. Turn it off for hosts that firewall everything except one unusual port. |
+| **Ping hosts first** | Skip hosts that do not answer (see [below](#ping-hosts-first)). Turn it off for hosts that firewall everything except one unusual port. |
 | **Identify services** | Fingerprint what answers on each port, so checks follow the service rather than the port number. A web server on `:20080` is still examined as a web server. |
 | **Grab banners** | Record what each service says when it answers. |
 | **Passive scan** | Observe only, with no injection, traversal or login attempts. Intrusive checks are skipped. |
-| **HTTP proxy** | `host:port` of a proxy for the web checks, optional. |
+| **HTTP proxy** | `host:port` of a proxy for the web checks, optional. An `http://`, `https://` or `socks5://` URL works too, with a login if the proxy needs one. A proxy the web checks cannot use is refused when you start the scan. |
+
+### Ping hosts first
+
+The probe needs no admin rights and does not use ICMP. It tries each host with:
+
+- TCP connections to a set of common ports, to up to 32 more ports the scan's plugins look at, and to every port of the **Port range** when the range spans 32 ports or fewer;
+- a read-only request to each UDP service the scan checks: DNS, NTP and SNMP (with `public` and the scan's own communities).
+
+A connection that is accepted or refused, or any UDP reply, counts as an answer. A host that answers is scanned at once, while the others are still being asked. A host that answers nothing is skipped: it gets no tasks, the scan's **Live logs** say `ping: 10.0.0.7 did not respond, skipped`, and the host is marked **offline** on the Targets page. When every host has been asked, the log sums up, for example `ping pre-flight: 12/254 hosts responded`.
+
+On macOS, Local Network privacy can keep the app off your LAN (see [Installation](Installation#macos)). When the Mac itself refuses most of the hosts on private addresses, the scan's log says so and names where to allow the app: **System Settings → Privacy & Security → Local Network**. Allow it there, then scan again.
 
 ## Credentials
 
@@ -67,7 +78,7 @@ The last step summarises the scan, including its mode: **Passive** (observe only
 - **Changes**, after the scan has finished: what is **New**, **Regressed** or **Resolved** compared with before (see [Understanding findings](Understanding-Findings#what-changed)). A cancelled or failed scan shows no **Resolved**: a finding it never reached would look fixed.
 - **Live logs**: the last 1,000 lines, kept for finished scans too.
 
-A finished scan's page also has **Scan again** (the wizard with its targets, template, plugins and settings; plugins switched off since are left out), **Save as template** and **Report**, which opens [Reports](Reports) for that scan.
+A finished scan's page also has **Scan again** (the wizard with the targets the scan was started on, its template, plugins and settings; hosts deleted since, and plugins switched off or removed since, are left out, and the wizard says so), **Save as template** and **Report**, which opens [Reports](Reports) for that scan.
 
 The **History** page in the sidebar groups past scans by year, month and day. Find one by name, or filter by **Status**.
 
@@ -80,10 +91,14 @@ If you close the app during a scan, the scan is paused and can be resumed on the
 - **Frequency**: Once, Hourly, Daily, Weekly or Monthly, with the hour, minute, weekday or day of month.
 - **Scan profile (template)**, or all enabled plugins.
 - The hosts, groups and networks to scan. A group is not required: you can pick hosts one by one.
-- **Notify webhook (optional)**: a JSON summary is POSTed when a run completes. Slack and Discord webhook URLs receive a message in their own format.
+- **Notify webhook (optional)**: a JSON summary is POSTed when a run completes. Slack, Discord and Telegram URLs receive a message in their own format (a Telegram URL names its chat: `…/sendMessage?chat_id=…`).
 - **Auto-generate report (optional)**: saved to the report history.
 
-Schedules run only while the app is running. A run that is still going when the next one is due is skipped. **Run now** starts one at once. A schedule switched off shows **Paused** where its next run would be.
+The webhook is checked when you save the schedule: a URL the scanner could not post to (not `http` or `https`, or a Telegram URL without its `chat_id`) is refused then, not when the schedule runs. Once saved, it is shown with everything after its host hidden, as in `https://hooks.slack.com/••••••`. Leave it so to keep it, or enter the whole new URL to change it.
+
+Schedules run only while the app is running. A run that is still going when the next one is due is skipped. **Run now** starts one at once. A schedule switched off shows **Paused** where its next run would be, and a one-off schedule that has run shows **Ran once**.
+
+Deleting a host, group or network takes it out of every schedule that scans it; the confirmation for deleting a group or network names those schedules. A run that starts no scan, for example because the schedule's template has been deleted, shows **did not start** under **Last run**, with the reason.
 
 ## Pace and limits
 

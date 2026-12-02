@@ -22,9 +22,9 @@ Only one copy can use the data folder at a time. Close the other window, or end 
 The startup error dialog names the database and the log file. Look at the end of `desktop.log` in the [data folder](Data-and-Settings#where-your-data-lives). `desktop.log.1` is the log of the previous launch.
 
 ### A host shows no open ports or no findings
-- **Ping hosts first** skips hosts that answer on none of the common ports it tries. For a host that exposes a single unusual port, turn the option off in the scan's **Settings** step.
+- **Ping hosts first** skips a host that answers none of its probes (see [Scanning](Scanning#ping-hosts-first)). Such a host gets no tasks, and the scan's log says `ping: <address> did not respond, skipped`. For a host that exposes a single unusual port, turn the option off in the scan's **Settings** step, or set a **Port range** of at most 32 ports that includes that port.
 - A host firewall or network ACL may drop the scanner's connections.
-- **macOS:** check that the app may use the local network (**System Settings → Privacy & Security → Local Network**).
+- **macOS:** check that the app may use the local network (**System Settings → Privacy & Security → Local Network**). With **Ping hosts first** on, the scan's log says so when the Mac refuses most hosts on private addresses.
 - The scan's **Tasks** tab shows which checks ran on the host and why any of them failed.
 
 ### I can't add a URL as a target
@@ -51,7 +51,7 @@ Yes. The desktop app is free to use, and its core exploit-prioritisation compone
 No. There is no cloud and no telemetry. Besides your scan targets and the DNS lookups for them, the app contacts only the update feed and GitHub's release API, and you can turn off both. It also contacts anything you configure yourself, such as a schedule's webhook or a check source.
 
 **Can other machines reach it?**
-No. The interface listens only on `127.0.0.1`, on a random port.
+No. The interface listens only on `127.0.0.1`, on a random port. On the same machine, only the app's own window can use its API: the same address opened in a browser has its requests refused and gets none of your data (see [Installation](Installation#how-it-runs)).
 
 **Does it need administrator or root rights?**
 No. It scans with ordinary TCP connections, and host discovery does not use ICMP.

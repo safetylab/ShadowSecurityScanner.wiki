@@ -1,6 +1,6 @@
 # Understanding findings
 
-All findings from all scans are on the **Vulnerabilities** page. The **Dashboard** opens with the most exploitable open ones (**Fix First**) and the most vulnerable hosts. A scan's page shows that scan's own findings.
+All findings from all scans are on the **Vulnerabilities** page. The **Dashboard** opens with the most exploitable open and confirmed ones (**Fix First**) and the most vulnerable hosts. A scan's page shows that scan's own findings.
 
 ## Verified or inferred
 

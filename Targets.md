@@ -15,6 +15,7 @@ Click **Add Targets** and enter one or more entries, one per line or separated b
 
 - As you type, the dialog previews each entry as a host, as a network with its number of addresses, or as an error.
 - One entry can cover at most 65,536 addresses.
+- An IP address is one target however you write it: `2001:DB8:0:0::1` is stored as `2001:db8::1`, and `::ffff:10.0.0.1` as `10.0.0.1`.
 - An IPv4 network wider than /31 leaves out its network and broadcast addresses.
 - **URLs and `host:port` are not accepted.** Enter the host name or the address; the scan finds the web servers on it, including those on non-standard ports.
 - For a single host you can also fill in **Hostname**, **OS** and **Open ports**.
@@ -39,7 +40,7 @@ The **TARGET GROUPS** tree on the left lists **All**, your own groups and your n
 
 ## Importing from CSV
 
-**Import CSV** reads a file with the columns `ip,hostname,os`. The header row is optional, and you can assign everything to a group. Each row may be a host, a network or a range, and a file can hold up to 100,000 rows.
+**Import CSV** reads a file with the columns `ip,hostname,os`. The header row is optional, and you can assign everything to a group. Each row may be a host, a network or a range. Networks and ranges are added one by one as networks, the way **Add Targets** adds them; the hosts are imported together, fewer than 100,000 of them into each group. A group given more gets none of them, rather than the first part, and the dialog says to split the file.
 
 If the file has a header row with a `group` column, each host goes into the group its row names when a group of that name exists; the other rows go into the group chosen in the dialog.
 

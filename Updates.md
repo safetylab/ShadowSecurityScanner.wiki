@@ -46,4 +46,4 @@ Every release contains a full set, so the app works out of the box, offline as w
    3. Restart the app. Files in that folder are read at start, and a pack replaces the installed one only if its version is newer.
 3. Newer CVE matching data also arrives with every app release, so installing a new version brings the offline machine fully up to date.
 
-The CVE data is considered stale after 14 days without an update, and the app notes this in its log.
+The CVE data is considered stale after 14 days without an update, and the app notes this in its log. When the newest data the feed has delivered is more than 14 days old, **Settings → Audit Updates** also warns **The feed's data is old** (while **Automatic checks** are on), and so does **Check now**: the feed may have stopped, or a mirror may be serving old packs.

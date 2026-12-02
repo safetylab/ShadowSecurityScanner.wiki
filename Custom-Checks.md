@@ -69,7 +69,7 @@ Pick one of two ways.
 
 After the restart, the pack appears as a module on the **Plugins** page, and its checks run in scans like the built-in ones. Simple single-request web checks join the shared web sweep; the rest get their own row.
 
-If a check is rejected, for example because it uses a refused method or exceeds a limit, the reason is written to the app's log (`desktop.log`, see [Data and settings](Data-and-Settings#where-your-data-lives)). The rest of the pack still loads.
+If a check is rejected, for example because it uses a refused method or exceeds a limit, the reason is written to the app's log (`desktop.log`, see [Data and settings](Data-and-Settings#where-your-data-lives)). The rest of the pack still loads. A whole pack is refused, with the reason in the same log, when its plugin `id` is already taken by a built-in plugin or by another pack.
 
 ## Trust levels
 
@@ -82,6 +82,14 @@ If a check is rejected, for example because it uses a refused method or exceeds 
 | **unverified** | Packs you dropped in yourself, or a folder without a key. Their checks run, because a pack executes nothing. |
 
 **Scripts** are the tier beyond packs: checks that need logic a pack cannot express, such as a login that computes a token from the server's nonce. They run only from a **signed** source whose **Allow its scripts to run** you have turned on, a separate consent from accepting its data. A script does no network I/O of its own: it asks the scanner, which enforces the scan's limits and lets it talk only to the target under scan. Credentials are handed over one declared class at a time and scrubbed out of everything the script reports. Scripts never run from unverified sources or from folders.
+
+**Since 1.9.2, a script's signature covers all of its files**, not only its manifest. The script's `manifest.json` lists every file in its folder with its SHA-256, and `packsign -scripts` fills in that list before it signs the manifest. The scanner refuses a script until it is signed again when:
+
+- a file differs from the SHA-256 the list gives for it;
+- the folder holds a file the list does not name, or a symbolic link;
+- it was signed by an earlier version, so its manifest has no list.
+
+Sign the script again after any change to any of its files. A refused script is not loaded, and the reason is written to `desktop.log`. A file that changes while the app is running stops the script until the next start, when it is checked again.
 
 ## Questions
 
