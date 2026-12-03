@@ -23,6 +23,8 @@ A template sets the plugins, the ports and the pace. Picking one fills in the ne
 | **Patch Audit** | Missing security updates read over SSH (see [Credentials](#credentials)). Needs an SSH login; runs no web or other service checks. |
 | **Stealth Recon** | Quiet reconnaissance: port discovery and passive-leaning identification (mDNS, SSDP, TLS) at low concurrency, with no active web probing. |
 
+A template whose plugins leave out the port scan, as the **Only …** ones do, still gets one, over its checks' own ports (or the **Port range** it sets): it reads each port's banner, so every web port shows its answer under **Ports & Services** in any template.
+
 You can add your own templates under **Scans → Templates → New Template** (a name, a description, its plugins and its scan settings), or save a finished scan's set-up with **Save as template**. Settings → **Scan Engine** shows each template's limits: tasks per host, task timeout and ports.
 
 ## Plugins
