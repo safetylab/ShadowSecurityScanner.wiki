@@ -58,7 +58,7 @@ Select hosts and click **Scan (N)**, or use **Scan group** or **Scan network** i
 
 ## Host names during a scan
 
-A host name is resolved once when the scan starts, and that address is used for the whole scan. The name is still sent in TLS (SNI) and in the HTTP `Host` header, so name-based virtual hosts are tested as themselves.
+A host name is resolved once when the scan starts, and that address is used for the whole scan. A name that does not resolve is tried three times before the host is left out of the scan, as the **Live logs** then say. The name is still sent in TLS (SNI) and in the HTTP `Host` header, so name-based virtual hosts are tested as themselves.
 
 ## Saved views
 
