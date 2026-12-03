@@ -22,7 +22,7 @@ Only one copy can use the data folder at a time. Close the other window, or end 
 The startup error dialog names the database and the log file. Look at the end of `desktop.log` in the [data folder](Data-and-Settings#where-your-data-lives). `desktop.log.1` is the log of the previous launch.
 
 ### A host shows no open ports or no findings
-- **Ping hosts first** skips a host that answers none of its probes, unless the host is on your local network and answered ARP (see [Scanning](Scanning#ping-hosts-first)). Such a host gets no tasks, and the scan's log says `ping: <address> did not respond, skipped`. For a host that exposes a single unusual port, turn the option off in the scan's **Settings** step, or set a **Port range** of at most 32 ports that includes that port.
+- **Ping hosts first** skips an address of a network or range that answers none of its probes, unless it is on your local network and answered ARP (see [Scanning](Scanning#ping-hosts-first)); a host you added by itself is always scanned. A skipped address gets no tasks, the scan's log says `ping: <address> did not respond, skipped`, and the scan's page lists it under **Skipped hosts**, where **Scan them anyway** scans it with the option off. For a host that exposes a single unusual port, turn the option off in the scan's **Settings** step, or set a **Port range** of at most 32 ports that includes that port.
 - A host firewall or network ACL may drop the scanner's connections.
 - **macOS:** check that the app may use the local network (**System Settings → Privacy & Security → Local Network**). With **Ping hosts first** on, the scan's log says so when the Mac refuses most hosts on private addresses.
 - The scan's **Tasks** tab shows which checks ran on the host and why any of them failed.

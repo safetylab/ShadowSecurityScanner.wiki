@@ -35,6 +35,7 @@ In SARIF, a rule is one kind of finding at one severity: its id is the kind (a c
 ## Saving
 
 - **Generate & save to disk** writes the file to your **Downloads** folder and shows its path. An existing file is never overwritten.
+- A report's file is named after its title and the day it was made, for example *Weekly DMZ 2026-12-02.pdf*; a report without a title gets the format's default one.
 - **Save to history** keeps the report inside the app, in the **History** list on the same page. From there you can download it again or delete it, and **Clear all** empties the list. Deleting a report from the history does not touch files already saved to disk.
 
 By default, saved reports are kept forever. You can change that under **Settings → Data → Keep saved reports** (see [Data and settings](Data-and-Settings#retention)).

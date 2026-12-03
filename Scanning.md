@@ -27,14 +27,14 @@ You can add your own templates under **Scans → Templates → New Template** (a
 
 ## Plugins
 
-These are the check modules the scan runs. Use the search box, or **Select all** / **Deselect all**. Each plugin lists the ports it looks at. The **Plugins** page in the sidebar lists every module, including the packs you added yourself, and lets you switch one off.
+These are the check modules the scan runs. Use the search box, or **Select all** / **Deselect all**. Each plugin lists the ports it looks at. The **Plugins** page in the sidebar lists every module, including the packs you added yourself, and lets you switch one off. A plugin switched off there does not run, even when a template brings it, and the scan's log says so.
 
 ## Settings
 
 | Option | Meaning |
 |---|---|
-| **Port range** | The first and last port to sweep (1–65535). Leave it empty to use each plugin's default ports plus a standard set of well-known ports. |
-| **Ping hosts first** | Skip hosts that do not answer (see [below](#ping-hosts-first)). Turn it off for hosts that firewall everything except one unusual port. |
+| **Port range** | The first and last port to sweep (1–65535). Leave it empty to use each plugin's default ports plus a standard set of well-known ports. With a range set, the port scan sweeps only the ports in it. |
+| **Ping hosts first** | Skip the addresses of networks and ranges that do not answer (see [below](#ping-hosts-first)). Hosts you added one by one are always scanned. Turn it off to scan every address of a network too. |
 | **Identify services** | Fingerprint what answers on each port, so checks follow the service rather than the port number. A web server on `:20080` is still examined as a web server. |
 | **Grab banners** | Record what each service says when it answers. |
 | **Passive scan** | Observe only, with no injection, traversal or login attempts. Intrusive checks are skipped. |
@@ -44,14 +44,18 @@ These are the check modules the scan runs. Use the search box, or **Select all**
 
 The probe needs no admin rights and does not use ICMP. It tries each host with:
 
-- TCP connections to a set of common ports, Windows' RPC and WinRM among them, to up to 32 more ports the scan's plugins look at (a domain controller's, printers' and file servers' first), and to every port of the **Port range** when the range spans 32 ports or fewer;
+- TCP connections to a set of common ports, Windows' RPC and WinRM among them, to up to 56 more ports the scan's plugins look at (data stores', a domain controller's, printers' and file servers' among the first), and to every port of the **Port range** when the range spans 32 ports or fewer;
 - a read-only request to each UDP service the scan checks: DNS, NTP and SNMP (with `public` and the scan's own communities).
 
 A connection that is accepted or refused, or any UDP reply, counts as an answer. A host that answers is scanned at once, while the others are still being asked.
 
 A host on your local network that answers none of them is scanned all the same if it answered your computer's ARP request, which a firewall does not stop. The log then says `ping: 10.0.0.7 answered no probe but is on this network (it answered ARP: a firewall drops the probes), scanned`. A host behind a router cannot be seen that way.
 
-A host that answers nothing is skipped: it gets no tasks, the scan's **Live logs** say `ping: 10.0.0.7 did not respond, skipped`, and the host is marked **offline** on the Targets page. When every host has been asked, the log sums up, for example `ping pre-flight: 12/254 hosts responded`, or `ping pre-flight: 12/254 hosts responded, 2 of them only to ARP`.
+An address that answers nothing is skipped only if it came with a network or a range: it gets no tasks, the scan's **Live logs** say `ping: 10.0.0.7 did not respond, skipped`, and it is marked **offline** on the Targets page. The scan's page lists these addresses under **Skipped hosts**, and **Scan them anyway** opens the new-scan wizard on them with **Ping hosts first** off.
+
+A host you added by itself is scanned even when it answers nothing: the log says `ping: 10.0.0.8 did not respond; scanned anyway: it was added as a host, not with a network`. Once its port scan has found no open port, the checks that need one are skipped, and the log says so, so such a host costs little time.
+
+When every host has been asked, the log sums up, for example `ping pre-flight: 12/254 hosts responded`, with `, 2 of them only to ARP` and `, 1 scanned anyway (added as hosts)` added when they apply.
 
 On macOS, Local Network privacy can keep the app off your LAN (see [Installation](Installation#macos)). When the Mac itself refuses most of the hosts on private addresses, the scan's log says so and names where to allow the app: **System Settings → Privacy & Security → Local Network**. Allow it there, then scan again.
 

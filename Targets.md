@@ -15,6 +15,7 @@ Click **Add Targets** and enter one or more entries, one per line or separated b
 
 - As you type, the dialog previews each entry as a host, as a network with its number of addresses, or as an error.
 - One entry can cover at most 65,536 addresses.
+- An entry that ends in a number but is not an address, such as `10.0.0` or `10`, is refused.
 - An IP address is one target however you write it: `2001:DB8:0:0::1` is stored as `2001:db8::1`, and `::ffff:10.0.0.1` as `10.0.0.1`.
 - An IPv4 network wider than /31 leaves out its network and broadcast addresses.
 - **URLs and `host:port` are not accepted.** Enter the host name or the address; the scan finds the web servers on it, including those on non-standard ports.
