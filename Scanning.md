@@ -80,7 +80,7 @@ The last step summarises the scan, including its mode: **Passive** (observe only
 
 - **Status and progress.** Pause, Resume and Cancel are here; a cancelled scan cannot be restarted.
 - **Host filter**, with each host's risk score.
-- **Ports & Services**: each open port with its banner, what was identified, and the findings on it.
+- **Ports & Services**: each open port with its banner, what was identified, and the findings on it. A web port shows what it answered to `GET /`, plain or over TLS: the scheme, the status and its reason, such as *https 200 OK* or *http 403 Forbidden*, green for 2xx, blue for a redirect (where it leads is in the tooltip), amber for 4xx and red for 5xx. The request names the address, not a host name, so a server with several sites on one address may answer differently than it does a browser.
 - **Attack surface**: hosts ranked by a 0–100 risk score, with KEV and exploit markers and the peak EPSS.
 - **Tasks**: every plugin-and-host task with its status; hover over a failed one to see the error.
 - **Changes**, after the scan has finished: what is **New**, **Regressed** or **Resolved** compared with before (see [Understanding findings](Understanding-Findings#what-changed)). A cancelled or failed scan shows no **Resolved**: a finding it never reached would look fixed.
