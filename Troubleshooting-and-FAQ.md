@@ -24,8 +24,12 @@ The startup error dialog names the database and the log file. Look at the end of
 ### A host shows no open ports or no findings
 - **Ping hosts first** skips an address of a network or range that answers none of its probes, unless it is on your local network and answered ARP (see [Scanning](Scanning#ping-hosts-first)); a host you added by itself is always scanned. A skipped address gets no tasks, the scan's log says `ping: <address> did not respond, skipped`, and the scan's page lists it under **Skipped hosts**, where **Scan them anyway** scans it with the option off. For a host that exposes a single unusual port, turn the option off in the scan's **Settings** step, or set a **Port range** of at most 32 ports that includes that port.
 - A host firewall or network ACL may drop the scanner's connections.
+- Without a VPN, a home router or a provider's NAT may drop part of the scanner's connections. The scan keeps to what such a path carries and asks again what it dropped (see [Scanning](Scanning#pace-and-limits)); the log names a host the pre-flight could not ask, and a port scan left incomplete.
 - **macOS:** check that the app may use the local network (**System Settings → Privacy & Security → Local Network**). With **Ping hosts first** on, the scan's log says so when the Mac refuses most hosts on private addresses.
 - The scan's **Tasks** tab shows which checks ran on the host and why any of them failed.
+
+### A scan of many hosts is slow without a VPN
+Through your router, the app keeps at most 128 connections in flight and sweeps one host's ports at a time, because home routers and providers' NAT drop bigger bursts and open ports go missing (see [Scanning](Scanning#pace-and-limits)). Hosts that answer nothing on their closed ports take longest: each such port waits out its timeout.
 
 ### I can't add a URL as a target
 Targets are hosts, addresses, networks and ranges. Enter the host name, for example `app.example.com` and not `https://app.example.com:8443/login`. Service identification finds web servers on any port, provided the port is in the scan's range or in the default set.
