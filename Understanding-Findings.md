@@ -20,6 +20,10 @@ Version-based findings are titled **"Potentially vulnerable: \<product version\>
 
 **Verified only** in the toolbar hides everything that was not observed.
 
+## End-of-life software
+
+A release line its vendor no longer supports gets no more security fixes, whatever its CVEs say today. Such a finding is titled **End-of-life software: \<product\> \<release line\>**. A program written in Go also carries the Go release it was built with, and a Prometheus-style metrics endpoint names it: a program built with a Go release past its end of life gets the finding for that release, such as *End-of-life software: Go 1.24*. A program that a Linux distribution built does not, since the distribution supports its own Go package on its own terms.
+
 ## Risk signals
 
 | Signal | What it tells you |

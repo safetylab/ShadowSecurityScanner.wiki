@@ -52,6 +52,10 @@ ip,hostname,os
 192.168.5.10-40,,
 ```
 
+## A host's open ports
+
+The **Ports** column lists a host's first four open ports with what the scans found on them, such as *22 (ssh), 443 (https)*, and how many more there are; its tooltip lists all of them. A name that ends in a question mark, such as *7777 (cbt?)*, is only the service the port's number usually carries: the port gave no answer, or no scan has looked at it yet, as with ports typed into **Open ports**. In a narrower window the column is hidden, and the port numbers show under the host's name with their names in the tooltip.
+
 ## Scanning from here
 
 Select hosts and click **Scan (N)**, or use **Scan group** or **Scan network** in a group's or network's view. Each opens the [New Scan](Scanning) wizard with those targets ticked.
