@@ -56,6 +56,10 @@ ip,hostname,os
 
 The **Ports** column lists a host's first four open ports with what the scans found on them, such as *22 (ssh), 443 (https)*, and how many more there are; its tooltip lists all of them. A name that ends in a question mark, such as *7777 (cbt?)*, is only the service the port's number usually carries: the port gave no answer, or no scan has looked at it yet, as with ports typed into **Open ports**. In a narrower window the column is hidden, and the port numbers show under the host's name with their names in the tooltip.
 
+## A host's operating system
+
+The **OS** column shows what you typed in **Add Targets** or imported from CSV, and a scan does not change it. A host without one gets it from its scans: the release its SSH login read, when the scan had a login for it, such as *Ubuntu 22.04.4 LTS* or *Windows Server 2022 Datacenter 21H2*; otherwise what its service banners point to, such as *Ubuntu 22.04* (from the package revision in an OpenSSH banner) or *Debian Linux*. A login's reading replaces a banners' one, never the other way round. In a narrower window the column is hidden, and the OS shows under the host's name.
+
 ## Scanning from here
 
 Select hosts and click **Scan (N)**, or use **Scan group** or **Scan network** in a group's or network's view. Each opens the [New Scan](Scanning) wizard with those targets ticked.

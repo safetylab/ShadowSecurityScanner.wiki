@@ -70,7 +70,7 @@ Your status survives rescans. Nothing is ever marked **Fixed** automatically. If
 
 - Search by vulnerability, CVE or host.
 - Filter by severity and status.
-- Group by **Type**, **Host**, **Severity** or **Status**.
+- Group by **Type**, **Host**, **Severity** or **Status**. The type, which the **Dashboard**'s **Findings by Type** counts too, comes from the finding's title: version-based findings, the missing updates a credentialed check found and a release out of security support are **Vulnerable Version**; open ports, identified services and the credentialed check's own reports are **Inventory**.
 - The **Views** menu saves the current filters under a name.
 
 ## What changed

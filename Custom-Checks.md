@@ -42,6 +42,8 @@ The format stays read-only by design:
 - PUT, DELETE, PATCH and CONNECT are refused.
 - There are no variables, branches or loops. A value captured in one step can be carried into the next.
 
+A TCP or TLS step reads the reply once. With `recv_until` it reads on, however many pieces the reply arrives in, until the delimiter comes or the step's time runs out (since 1.9.15; before, it cut the first piece at the delimiter). Set it whenever the reply has an end you know, such as a line's `\n`: a reply the network splits otherwise gives only its first piece. A script's `conn.recv` with `until` reads the same way.
+
 **Full specification and examples:**
 
 - [`docs/check-pack/format.md`](https://github.com/safetylab/ShadowSecurityScanner/blob/main/docs/check-pack/format.md): the schema, the limits, and every reason a check can be refused
