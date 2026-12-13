@@ -1,6 +1,6 @@
 # Installation
 
-ShadowSecurityScanner is a single desktop application. There is no installer and no account, and it needs no administrator or root rights. It scans with ordinary TCP connections, and host discovery does not use ICMP.
+ShadowSecurityScanner is a single desktop application. There is no installer and no account, and it needs no administrator or root rights. It scans with ordinary TCP connections and UDP requests, and host discovery does not use ICMP. The one ICMP echo request a scan may send each host for its [OS hint](Targets#the-tcpip-stack) uses the system's unprivileged ping.
 
 ## Download
 

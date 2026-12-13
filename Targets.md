@@ -58,7 +58,23 @@ The **Ports** column lists a host's first four open ports with what the scans fo
 
 ## A host's operating system
 
-The **OS** column shows what you typed in **Add Targets** or imported from CSV, and a scan does not change it. A host without one gets it from its scans: the release its SSH login read, when the scan had a login for it, such as *Ubuntu 22.04.4 LTS* or *Windows Server 2022 Datacenter 21H2*; otherwise what its service banners point to, such as *Ubuntu 22.04* (from the package revision in an OpenSSH banner) or *Debian Linux*. A login's reading replaces a banners' one, never the other way round. In a narrower window the column is hidden, and the OS shows under the host's name.
+The **OS** column shows what you typed in **Add Targets** or imported from CSV, and a scan does not change it. A host without one gets it from its scans, the surest reading first:
+
+1. the release its SSH login read, when the scan had a login for it, such as *Ubuntu 22.04.4 LTS* or *Windows Server 2022 Datacenter 21H2*;
+2. what its services point to: a banner, such as *Ubuntu 22.04* (from the package revision in an OpenSSH banner) or *Debian Linux*, or the Windows build that SMB, RDP or WinRM names before any login, such as *Windows 11 24H2 / Server 2025 (build 26100)*;
+3. where nothing names the system, the family its TCP/IP stack suggests, such as *Linux* (see [below](#the-tcpip-stack)).
+
+A reading replaces one of its own level or a lower one, never a surer one: a login's replaces a banner's, and a banner's replaces the stack's. A banner that names only the family, such as *Windows*, leaves a build another check read as it is. In a narrower window the column is hidden, and the OS shows under the host's name.
+
+### The TCP/IP stack
+
+At the end of a scan that runs the **OS fingerprint (banner-based)** plugin, as **Complete Scan**, **Full Scan**, **Quick Scan** and **Stealth Recon** do, the scanner compares how the hosts' TCP/IP stacks answered the port scan's connections: the window each one offered and the TCP options it chose. It keeps no table of systems. It learns each family's answer from the scan's own hosts whose system a login or a banner named. A host that nothing named, and that answered on two ports or more as one family's hosts did and as no other family's, is named that family, such as *Linux*, *Windows* or *FreeBSD*, with an informational finding: **Operating system inferred: Linux (TCP/IP stack)**.
+
+The answer may come from something in front of the host: Docker Desktop, a VPN client, a load balancer or a firewall that proxies connections answers for the hosts behind it. So the scan names no host unless hosts of different systems answered differently, and a host of another system in the same network answered as its own on the same ports. A scan of one host, or of hosts of one system, names none this way.
+
+When the answers may name a host, the scan sends each host it read one ICMP echo request (IPv4 only). A host whose reply arrives with another starting TTL than its family's hosts' replies is not named. The request needs no admin rights. On Linux it uses the system's unprivileged ping, which `net.ipv4.ping_group_range` must allow (systemd's default does); where it does not, the TTL is not checked. A passive scan, such as **Stealth Recon**, and a scan with **Ping hosts first** off send no echo request, and the stack's answers decide alone.
+
+The family is a hint, not an identification. A login or a banner that names the system replaces it, and a later scan in which the host answers as another family's hosts do takes it back.
 
 ## Scanning from here
 

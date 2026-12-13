@@ -36,10 +36,10 @@ These are the check modules the scan runs. Use the search box, or **Select all**
 | Option | Meaning |
 |---|---|
 | **Port range** | The first and last port to sweep (1–65535). Leave it empty to use each plugin's default ports plus a standard set of well-known ports. With a range set, the port scan sweeps only the ports in it. |
-| **Ping hosts first** | Skip the addresses of networks and ranges that do not answer (see [below](#ping-hosts-first)). Hosts you added one by one are always scanned. Turn it off to scan every address of a network too. |
+| **Ping hosts first** | Skip the addresses of networks and ranges that do not answer (see [below](#ping-hosts-first)). Hosts you added one by one are always scanned. Turn it off to scan every address of a network too. With it off, the scan sends no ICMP echo request for the [OS hint](Targets#the-tcpip-stack) either. |
 | **Identify services** | Fingerprint what answers on each port, so checks follow the service rather than the port number. A web server on `:20080` is still examined as a web server. |
 | **Grab banners** | Record what each service says when it answers. |
-| **Passive scan** | Observe only, with no injection, traversal or login attempts. Intrusive checks are skipped. |
+| **Passive scan** | Observe only, with no injection, traversal or login attempts. Intrusive checks are skipped, and so is the [OS hint](Targets#the-tcpip-stack)'s ICMP echo request. |
 | **HTTP proxy** | `host:port` of a proxy for the web checks, optional. An `http://`, `https://` or `socks5://` URL works too, with a login if the proxy needs one. A proxy the web checks cannot use is refused when you start the scan. |
 
 ### Ping hosts first
@@ -47,7 +47,7 @@ These are the check modules the scan runs. Use the search box, or **Select all**
 The probe needs no admin rights and does not use ICMP. It tries each host with:
 
 - TCP connections to a set of common ports, Windows' RPC and WinRM among them, to up to 56 more ports the scan's plugins look at (data stores', a domain controller's, printers' and file servers' among the first), and to every port of the **Port range** when the range spans 32 ports or fewer;
-- a read-only request to each UDP service the scan checks: DNS, NTP and SNMP (with `public` and the scan's own communities).
+- a read-only request to each UDP service the scan checks: DNS, NTP and SNMP (with `public` and the scan's own communities, and SNMPv3's discovery request, which carries no user name, for an agent that answers SNMPv3 alone).
 
 A connection that is accepted or refused, or any UDP reply, counts as an answer. A host that answers is scanned at once, while the others are still being asked.
 
@@ -124,4 +124,5 @@ Deleting a host, group or network takes it out of every schedule that scans it; 
 - Targets on one address, such as host names behind one load balancer, share one port scan of it in a scan: all of them get the same open ports, and each one's banners and web answers are still asked by its own name.
 - A port scan that cannot cover its whole range in its time, as when many hosts are scanned at once across ports 1–65535, stops early enough to read the banners of the ports it found. Its task is marked incomplete, as is one whose ports the network kept dropping, and the ports it could not settle keep what earlier scans found.
 - A host that stops answering during its port scan, as a machine switched off or a container stopped mid-scan, ends that scan once the ports found open on it stop accepting connections, asked again over about 15 seconds so that a link that dropped for a moment is not taken for the host gone. Its task is marked incomplete, and the ports the scan did not reach keep what earlier scans found.
+- A host whose firewall limits new connections a second, as a router's flood guard does, refuses part of the sweep and drops the rest. When a host refused some connections and left well-known ports silent, a sample of those ports is asked again after a pause, and if one answers, the silent ports are asked again at the pace the host keeps up with.
 - A task that fails because of a transient network error is retried once.

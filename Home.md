@@ -11,9 +11,9 @@ This wiki is the **user guide for the desktop app**.
 
 ## Using the scanner
 
-- **[Targets](Targets)**: hosts, networks, groups and CSV import
+- **[Targets](Targets)**: hosts, networks, groups and CSV import, and a host's ports and operating system
 - **[Scanning](Scanning)**: templates, options, credentials, schedules and watching a scan
-- **[Understanding findings](Understanding-Findings)**: verified versus inferred findings, KEV, EPSS, SSVC and triage
+- **[Understanding findings](Understanding-Findings)**: verified versus inferred findings, vulnerable dependencies, KEV, EPSS, SSVC and triage
 - **[Reports](Reports)**: formats and options
 
 ## Keeping it current and extending it

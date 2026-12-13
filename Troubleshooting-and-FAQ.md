@@ -58,7 +58,7 @@ No. There is no cloud and no telemetry. Besides your scan targets and the DNS lo
 No. The interface listens only on `127.0.0.1`, on a random port. On the same machine, only the app's own window can use its API: the same address opened in a browser has its requests refused and gets none of your data (see [Installation](Installation#how-it-runs)).
 
 **Does it need administrator or root rights?**
-No. It scans with ordinary TCP connections, and host discovery does not use ICMP.
+No. It scans with ordinary TCP connections and UDP requests, and host discovery does not use ICMP. The one ICMP echo request a scan may send each host for its [OS hint](Targets#the-tcpip-stack) uses the system's unprivileged ping; on Linux, where `net.ipv4.ping_group_range` does not allow it, the hint goes without the echo's TTL.
 
 **Is it safe to run against production?**
 Detection is read-only and non-destructive, and denial-of-service tests are excluded. **Passive scan** goes further and skips injection, traversal and login attempts. Templates such as **Stealth Recon** keep the pace low. Still, scan only with the owner's permission and preferably in an agreed window.
