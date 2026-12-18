@@ -28,7 +28,7 @@ The default format is PDF. You can change it in **Settings → Preferences → D
 
 A report covers the **open** and **confirmed** findings in its scope. Findings marked false positive, risk accepted or fixed are left out, and every format but CSV says how many, for example: *Covers open and confirmed findings. 3 findings in other states are not included: 1 false positive, 1 risk accepted, 1 fixed.* A version-based finding that a probe has already confirmed under a separate finding is left out too, so nothing is counted twice.
 
-A service named only by what its port's number usually carries, because the port gave no answer, ends in a question mark, as in *cbt?*. SARIF and XML keep the name as it is and mark it instead: `service_guessed` in SARIF, `serviceGuessed` in XML.
+A service named only by what its port's number usually carries, because the port's answer did not give its name (no answer, an answer in no protocol the scan knows, or a TLS handshake alone), ends in a question mark, as in *cbt?*. SARIF and XML keep the name as it is and mark it instead: `service_guessed` in SARIF, `serviceGuessed` in XML.
 
 Every format but CSV also says when the report was made and how current its data is. PDF and HTML print it under the title, for example *Generated 2026-12-02T10:30:00Z · scan started 2026-11-01T10:00:00Z, finished 2026-11-01T10:42:00Z · EPSS data of 2026-12-01* (times in UTC). Markdown and XML record the same dates as metadata, and SARIF its generation and EPSS dates. A CSV is rows only, so it gives each finding's **First seen** and **Last seen** in two columns instead. A CSV cell that starts with `=`, `+`, `-` or `@` gets a leading `'`, so a spreadsheet shows it as text rather than running it as a formula.
 

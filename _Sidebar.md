@@ -9,6 +9,7 @@
 - [Scanning](Scanning)
 - [Understanding findings](Understanding-Findings)
 - [Reports](Reports)
+- [Console version](Console-Version)
 
 **Maintaining**
 - [Updates](Updates)

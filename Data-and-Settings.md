@@ -19,6 +19,7 @@ Inside it:
 | `catalog/` | The installed catalogue packs (see [Updates](Updates)) |
 | `probes/` | Check packs you added (see [Custom checks](Custom-Checks)) |
 | `desktop.log`, `desktop.log.1` | The app's log. It rotates at every launch and at 10 MB. |
+| `console/` | The [console version](Console-Version)'s own database, key and downloaded data, once you have used it |
 
 Nothing is sent anywhere. Besides your scan targets, the app connects only to the update feed, to GitHub to check for a new release, and to whatever you configure yourself (webhooks, check sources). You can switch off the feed and the release check (see [Updates](Updates)).
 

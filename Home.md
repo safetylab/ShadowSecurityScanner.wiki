@@ -2,7 +2,7 @@
 
 ShadowSecurityScanner is a free network vulnerability scanner for Windows, macOS and Linux. It finds the services running on your hosts, names their products and versions, matches them against known CVEs, runs active web checks, and ranks the results by how likely they are to be exploited (CISA KEV, FIRST EPSS) rather than by CVSS alone. Everything runs and is stored on your own machine.
 
-This wiki is the **user guide for the desktop app**.
+This wiki is the **user guide for the desktop app** and its [console version](Console-Version).
 
 ## Start here
 
@@ -15,6 +15,7 @@ This wiki is the **user guide for the desktop app**.
 - **[Scanning](Scanning)**: templates, options, credentials, schedules and watching a scan
 - **[Understanding findings](Understanding-Findings)**: verified versus inferred findings, vulnerable dependencies, KEV, EPSS, SSVC and triage
 - **[Reports](Reports)**: formats and options
+- **[Console version](Console-Version)**: `sss`, the same scanner in a terminal, a script or a CI job
 
 ## Keeping it current and extending it
 

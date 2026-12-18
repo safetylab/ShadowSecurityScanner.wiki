@@ -14,7 +14,7 @@ Get the build for your platform from the [latest release](https://github.com/saf
 | Linux x64 | `ShadowSecurityScanner-linux-amd64` |
 | Linux ARM64 | `ShadowSecurityScanner-linux-arm64` |
 
-Download only from the Releases page of this repository.
+Download only from the Releases page of this repository. The same release holds the [console version](Console-Version), `sss`, for scans from a terminal, a script or a CI job.
 
 ## System requirements
 
