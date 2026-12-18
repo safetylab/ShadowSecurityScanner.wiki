@@ -37,6 +37,9 @@ Targets are hosts, addresses, networks and ranges. Enter the host name, for exam
 ### A finding looks wrong because the server is patched
 Version-based findings (**Low confidence**, titled *Potentially vulnerable: …*) come from version banners, which distributions keep when they backport fixes. Verify the finding, then mark it **False positive**, or run **Patch Audit** with an SSH login for an answer based on installed packages. See [Understanding findings](Understanding-Findings#verified-or-inferred).
 
+### "Service stopped answering during the scan"
+The service on that port answered the scan's first requests and then stopped: it crashed or hung, began refusing the scanner (a rate limit, a ban), or went off the network. Check the service's own log at the times in the finding's evidence, and start it again if it is still down. If the scan's requests brought it down, the evidence lists them for its authors; see [Understanding findings](Understanding-Findings#a-service-that-stopped-answering).
+
 ### "Resolved" findings are not actually fixed
 **Resolved** in a scan's **Changes** tab means the scan did not see the finding again, for example because the service was down or outside the port range. Confirm before marking it **Fixed**.
 
@@ -61,7 +64,7 @@ No. The interface listens only on `127.0.0.1`, on a random port. On the same mac
 No. It scans with ordinary TCP connections and UDP requests, and host discovery does not use ICMP. The one ICMP echo request a scan may send each host for its [OS hint](Targets#the-tcpip-stack) uses the system's unprivileged ping; on Linux, where `net.ipv4.ping_group_range` does not allow it, the hint goes without the echo's TTL.
 
 **Is it safe to run against production?**
-Detection is read-only and non-destructive, and denial-of-service tests are excluded. **Passive scan** goes further and skips injection, traversal and login attempts. Templates such as **Stealth Recon** keep the pace low. Still, scan only with the owner's permission and preferably in an agreed window.
+Detection is read-only and non-destructive, and denial-of-service tests are excluded. **Passive scan** goes further and skips injection, traversal and login attempts. Templates such as **Stealth Recon** keep the pace low. A fragile service can still fall over under a scan's requests, as under any heavy use; the scan then reports it, with what it was sent (see [Understanding findings](Understanding-Findings#a-service-that-stopped-answering)). Scan only with the owner's permission and preferably in an agreed window.
 
 **Is there an Intel Mac build?**
 No. The macOS build is for Apple Silicon only.

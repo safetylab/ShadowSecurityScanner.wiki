@@ -15,6 +15,8 @@ Not every finding is equally certain, and the scanner tells you which kind each 
 Version-based findings are titled **"Potentially vulnerable: \<product version\> — \<CVE\>"**. They are inferred because Linux distributions often backport a security fix without changing the version a service reports. A banner can therefore name a vulnerable version on a system that is already patched. The scanner reduces this where it can:
 
 - It recognizes backport markers in banners and compares distribution package revisions with Debian, Ubuntu and Red Hat fix data.
+- A banner that names its distribution but not the package revision, as nginx's and Apache's do on Debian and Ubuntu (*nginx/1.24.0 (Ubuntu)*), is read against that distribution's data too. A CVE fixed in every build of the version, or that never affected it, is not reported. One fixed in a revision of it stays, since the banner cannot show whether that revision is installed, and the finding names the latest such revision. When every CVE left is fixed only in a later release of the package, the finding says the backport caveat does not apply, and it is not lowered.
+- A web server's CVEs in code the port does not run are not reported: those in Apache's mod_ssl or nginx's TLS on a port that speaks plain HTTP and offers no upgrade to TLS, and those in their HTTP/2 code on a port that does not offer HTTP/2. To find out, the scanner tries an HTTP/2 connection to such a port and asks it to upgrade to HTTP/2, or offers HTTP/2 in its TLS handshake; where it cannot tell, the CVEs stay. The finding, or the server's identification when no CVE is left, names the CVEs left out and why.
 - A version-based finding is hidden once a probe has **confirmed every one of its CVEs** on the same host and port, so you do not see the same issue twice.
 - For a definite answer on a Linux or Windows host, run **Patch Audit** with an SSH login (see [Scanning](Scanning#credentials)). It reads the installed packages instead of guessing from banners.
 
@@ -29,6 +31,21 @@ These findings carry no badge: the file names the release exactly, but it is not
 ## End-of-life software
 
 A release line its vendor no longer supports gets no more security fixes, whatever its CVEs say today. Such a finding is titled **End-of-life software: \<product\> \<release line\>**. A program written in Go also carries the Go release it was built with, and a Prometheus-style metrics endpoint names it: a program built with a Go release past its end of life gets the finding for that release, such as *End-of-life software: Go 1.24*. A program that a Linux distribution built does not, since the distribution supports its own Go package on its own terms.
+
+## A service that stopped answering
+
+A service that answered the scan's first requests and then stopped answering gets a finding titled **Service stopped answering during the scan**, of medium severity. When the checks are done, the scanner asks each such port again, twice, five seconds apart: a connection, and on a web port a request for its home page. A port that still does not answer gets the finding, and so does one that refused connections for a while during the scan and later answered again: it was restarted while it was scanned.
+
+A service that crashed or hung under the scan looks like this, and so does a host that began refusing the scanner (a rate limit, a ban) or went off the network. When ports on three or more hosts stopped answering and none of them answers at the end, your own network is the likelier cause: the scan's log says so, and no finding is made. A [passive scan](Scanning#settings) is not asked again.
+
+The evidence holds what a report to the service's authors needs:
+
+- its last answer, with the time and the check that got it;
+- the requests it was sent and never answered, the earliest first, each with the time and the check that sent it;
+- how many requests it was sent in the two minutes up to its last answer, and the most in one second;
+- when it began refusing connections, and how it answered at the end of the scan.
+
+Look in the service's own log at those times for a crash, an out-of-memory error or a restart. If it fell over on what it was sent, tell its authors the request, the time and its release.
 
 ## Risk signals
 
