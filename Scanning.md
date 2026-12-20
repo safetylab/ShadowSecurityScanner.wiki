@@ -114,7 +114,7 @@ Deleting a host, group or network takes it out of every schedule that scans it; 
 
 ## Pace and limits
 
-- A host is never given more parallel tasks than its template allows, even across several scans.
+- A host is never given more parallel tasks than its template allows, even across several scans. The checks of UDP services are not counted: each sends a few datagrams and then only waits for the answers.
 - Through your router, the app keeps at most 128 connections in flight, for all its scans together, and its port scans sweep one host at a time: a home router or a provider's NAT drops a share of a bigger burst, and open ports go missing. A scan of many hosts that answer nothing on their closed ports is much slower for it. Hosts on your own network are not held to this.
 - Connections that leave through a VPN's tunnel, a point-to-point interface, have a limit of their own: it starts at 256 and doubles each second while the network answers, up to 4096. A VPN whose adapter the system does not mark as point-to-point is held to 128 like the router.
 - When the network drops every new connection for a while, the scan's connections wait until it carries them again, the limit halves and grows back step by step, and what went unanswered meanwhile is asked again. The checks that connect on their own, such as the TLS, SMB and SSH checks, wait and ask again too.
