@@ -58,7 +58,7 @@ Yes. The desktop app is free to use, and its core exploit-prioritisation compone
 No. There is no cloud and no telemetry. Besides your scan targets and the DNS lookups for them, the app contacts only the update feed and GitHub's release API, and you can turn off both. It also contacts anything you configure yourself, such as a schedule's webhook or a check source.
 
 **Can other machines reach it?**
-No. The interface listens only on `127.0.0.1`, on a random port. On the same machine, only the app's own window can use its API: the same address opened in a browser has its requests refused and gets none of your data (see [Installation](Installation#how-it-runs)).
+No. The desktop app's interface listens only on `127.0.0.1`, on a random port. On the same machine, only the app's own window can use its API: the same address opened in a browser has its requests refused and gets none of your data (see [Installation](Installation#how-it-runs)).
 
 **Does it need administrator or root rights?**
 No. It scans with ordinary TCP connections and UDP requests, and host discovery does not use ICMP. The one ICMP echo request a scan may send each host for its [OS hint](Targets#the-tcpip-stack) uses the system's unprivileged ping; on Linux, where `net.ipv4.ping_group_range` does not allow it, the hint goes without the echo's TTL.
@@ -70,7 +70,7 @@ Detection is read-only and non-destructive, and denial-of-service tests are excl
 No. The macOS build is for Apple Silicon only.
 
 **Can I run it headless on a server?**
-Not with the current releases, which are desktop apps.
+Yes, with the [console version](Console-Version): scans from a terminal, a script or a CI job, and `sss serve` for the app's interface in a browser.
 
 **How do I make a target group? A schedule needs one.**
 Use **New group** next to **TARGET GROUPS** on the Targets page, or **New group…** next to the group field in **Add Targets**, **Import CSV** and **Move to group** (see [Targets](Targets#groups)). Versions before 1.8.0 could not make one. A schedule does not need a group: you can pick hosts one by one.

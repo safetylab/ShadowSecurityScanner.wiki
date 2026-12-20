@@ -61,7 +61,7 @@ The **Ports** column lists a host's first four open ports with what the scans fo
 The **OS** column shows what you typed in **Add Targets** or imported from CSV, and a scan does not change it. A host without one gets it from its scans, the surest reading first:
 
 1. the release its SSH login read, when the scan had a login for it, such as *Ubuntu 22.04.4 LTS* or *Windows Server 2022 Datacenter 21H2*;
-2. what its services point to: a banner, such as *Ubuntu 22.04* (from the package revision in an OpenSSH banner) or *Debian Linux*, or the Windows build that SMB, RDP or WinRM names before any login, such as *Windows 11 24H2 / Server 2025 (build 26100)*;
+2. what its services point to: a banner, such as *Ubuntu 22.04* (from the package revision in an OpenSSH banner) or *Debian Linux*, or the Windows build that SMB, RDP or WinRM names before any login, such as *Windows 11 24H2 / Server 2025 (build 26100)*. An appliance's own system counts too, such as *FortiOS* of a FortiGate or *Junos OS* of a Juniper;
 3. where nothing names the system, the family its TCP/IP stack suggests, such as *Linux* (see [below](#the-tcpip-stack)).
 
 A reading replaces one of its own level or a lower one, never a surer one: a login's replaces a banner's, and a banner's replaces the stack's. A banner that names only the family, such as *Windows*, leaves a build another check read as it is. In a narrower window the column is hidden, and the OS shows under the host's name.

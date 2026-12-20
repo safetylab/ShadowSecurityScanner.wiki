@@ -16,7 +16,11 @@ Version-based findings are titled **"Potentially vulnerable: \<product version\>
 
 - It recognizes backport markers in banners and compares distribution package revisions with Debian, Ubuntu and Red Hat fix data.
 - A banner that names its distribution but not the package revision, as nginx's and Apache's do on Debian and Ubuntu (*nginx/1.24.0 (Ubuntu)*), is read against that distribution's data too. A CVE fixed in every build of the version, or that never affected it, is not reported. One fixed in a revision of it stays, since the banner cannot show whether that revision is installed, and the finding names the latest such revision. When every CVE left is fixed only in a later release of the package, the finding says the backport caveat does not apply, and it is not lowered.
-- A web server's CVEs in code the port does not run are not reported: those in Apache's mod_ssl or nginx's TLS on a port that speaks plain HTTP and offers no upgrade to TLS, and those in their HTTP/2 code on a port that does not offer HTTP/2. To find out, the scanner tries an HTTP/2 connection to such a port and asks it to upgrade to HTTP/2, or offers HTTP/2 in its TLS handshake; where it cannot tell, the CVEs stay. The finding, or the server's identification when no CVE is left, names the CVEs left out and why.
+- A web server's CVEs in code the port does not run are not reported: those in its TLS on a port that speaks plain HTTP and offers no upgrade to TLS, and those in its HTTP/2 or HTTP/3 code on a port that does not offer them. To find out, the scanner tries an HTTP/2 connection to such a port and asks it to upgrade to HTTP/2, or offers HTTP/2 in its TLS handshake, and asks the same UDP port for HTTP/3; where it cannot tell, the CVEs stay. The finding, or the server's identification when no CVE is left, names the CVEs left out and why.
+- A CVE that affects a product on one operating system only, as some of PHP's do on Windows, is not reported on another. The system is the one the banner names, or the [host's own](Targets#a-hosts-operating-system). Where nothing tells the system the CVE stays, marked as needing it, and does not raise the finding's severity by itself.
+- A wiki's CVEs in extensions it does not run are not reported: MediaWiki lists its extensions to visitors. A wiki that only its users can read lists nothing, and keeps them all.
+- A CVE in a module of Apache or nginx says which one, since a server without the module is not affected.
+- A version that names only a branch, such as *Apache/2.4*, is not read as the branch's first release. Only the CVEs that every release of the branch has are reported, and the finding says how many others that leaves open.
 - A version-based finding is hidden once a probe has **confirmed every one of its CVEs** on the same host and port, so you do not see the same issue twice.
 - For a definite answer on a Linux or Windows host, run **Patch Audit** with an SSH login (see [Scanning](Scanning#credentials)). It reads the installed packages instead of guessing from banners.
 
@@ -28,9 +32,13 @@ A web server may serve a web application's dependency lock file at its root: `co
 
 These findings carry no badge: the file names the release exactly, but it is not the running code, and a lock file left behind can lag what is installed. A package the file marks as a development dependency is marked so in the finding, since a production install leaves it out.
 
+## Network devices
+
+Routers, switches, printers, cameras, network storage and VPN gateways are named by model and firmware where they tell them before a login: over SNMP, UPnP, IPP, IKE or on their own web pages. Each model is matched against the known flaws of its firmware that need no account, and those on CISA KEV, such as *Potentially vulnerable: Juniper MX Series 13.3R9.13 — 169 known CVEs*. A device whose maker no longer fixes it and whose flaw is being exploited is reported by its model alone: no release of its firmware is safe, and the advice is to replace it.
+
 ## End-of-life software
 
-A release line its vendor no longer supports gets no more security fixes, whatever its CVEs say today. Such a finding is titled **End-of-life software: \<product\> \<release line\>**. A program written in Go also carries the Go release it was built with, and a Prometheus-style metrics endpoint names it: a program built with a Go release past its end of life gets the finding for that release, such as *End-of-life software: Go 1.24*. A program that a Linux distribution built does not, since the distribution supports its own Go package on its own terms.
+A release line its vendor no longer supports gets no more security fixes, whatever its CVEs say today. Such a finding is titled **End-of-life software: \<product\> \<release line\>**. When a scan has an [SSH login](Scanning#credentials) for the host, its operating system is checked the same way. A program written in Go also carries the Go release it was built with, and a Prometheus-style metrics endpoint names it: a program built with a Go release past its end of life gets the finding for that release, such as *End-of-life software: Go 1.24*. A program that a Linux distribution built does not, since the distribution supports its own Go package on its own terms.
 
 ## A service that stopped answering
 
@@ -59,7 +67,7 @@ Look in the service's own log at those times for a crash, an out-of-memory error
 | **SSVC** | A recommended action, following CISA's SSVC decision model: **Act** (remediate immediately, outside the regular update cycle), **Attend** (sooner than the regular cycle), **Track\*** (within the regular cycle, and watch it closely), **Track** (within the regular cycle). |
 | **CWE** | The weakness class, linked to MITRE. |
 
-A finding that is on KEV, marked exploited by ENISA, or has an EPSS of 50% or more is raised to at least **High** severity. A version-based finding whose banner shows a distribution backport is lowered, unless the CVE is known to be exploited.
+A finding that is on KEV, marked exploited by ENISA, or has an EPSS of 50% or more is raised to at least **High** severity. An EPSS alone does not raise a CVE that the host's distribution has fixed in a revision of the same version. A version-based finding whose banner shows a distribution backport is lowered, unless the CVE is known to be exploited.
 
 **Fix first** sorts by exploitability: KEV first, then EPSS, then severity.
 
@@ -93,7 +101,7 @@ Your status survives rescans. Nothing is ever marked **Fixed** automatically. If
 
 - Search by vulnerability, CVE or host.
 - Filter by severity and status.
-- Group by **Type**, **Host**, **Severity** or **Status**. The type, which the **Dashboard**'s **Findings by Type** counts too, comes from the finding's title: version-based findings, the missing updates a credentialed check found and a release out of security support are **Vulnerable Version**; open ports, identified services and the credentialed check's own reports are **Inventory**.
+- Group by **Type**, **Host**, **Severity** or **Status**. The type, which the **Dashboard**'s **Findings by Type** counts too, comes from the finding's title: version-based findings, the missing updates a credentialed check found and a release out of security support are **Vulnerable Version**; open ports, identified services, installed software and the credentialed check's own reports are **Inventory**.
 - The **Views** menu saves the current filters under a name.
 
 ## What changed
